@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerSync | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <div class="page-shell">
+        <nav class="topbar">
+            <div>
+                <p class="eyebrow">Student Dashboard</p>
+                <h1>CareerSync</h1>
+            </div>
+            <div class="topbar-actions">
+                <div class="user-pill">
+                    <strong>{{ student.name }}</strong>
+                    <span>{{ student.branch }} | {{ student.membership_status }}</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </nav>
+
+        <section class="dashboard-hero">
+            <div>
+                <p class="eyebrow">Profile Summary</p>
+                <h2>Welcome back, {{ student.name }}</h2>
+                <p class="section-copy">
+                    Your skill profile is now stored in the database and matched against live opportunity records.
+                </p>
+                <div class="tag-row">
+                    {% for skill in student.skills %}
+                    <span class="tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="premium-panel">
+                <span class="premium-badge">{{ student.membership_status }} Plan</span>
+                <h3>Unlock Premium Insights</h3>
+                <p>Record a dummy transaction, upgrade your profile, and capture the payment screenshots for the report.</p>
+                <a href="{{ url_for('premium_checkout') }}" class="btn btn-primary">Go Premium (₹499)</a>
+                <small>{{ transaction_count }} transaction record(s) available for this user.</small>
+            </div>
+        </section>
+
+        <section class="dashboard-layout">
+            <aside class="sidebar">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <span>Branch</span>
+                    <label><input type="checkbox" checked> {{ student.branch }}</label>
+                    <label><input type="checkbox"> IT</label>
+                    <label><input type="checkbox"> ECE</label>
+                </div>
+                <div class="filter-group">
+                    <span>Year</span>
+                    <label><input type="checkbox"> 2nd Year</label>
+                    <label><input type="checkbox" checked> 3rd Year</label>
+                    <label><input type="checkbox"> Final Year</label>
+                </div>
+                <div class="filter-group">
+                    <span>Tech Stack</span>
+                    <label><input type="checkbox" checked> Python</label>
+                    <label><input type="checkbox" checked> Web Dev</label>
+                    <label><input type="checkbox"> AI/ML</label>
+                    <label><input type="checkbox"> Cloud</label>
+                </div>
+
+                {% if recent_transactions %}
+                <div class="filter-group">
+                    <span>Recent Transactions</span>
+                    {% for transaction in recent_transactions %}
+                    <div class="transaction-item">
+                        <strong>Txn #{{ transaction.id }}</strong>
+                        <small>₹{{ transaction.amount }} | Card ending {{ transaction.card_last4 }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </aside>
+
+            <main class="main-content">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Recommended Opportunities</p>
+                        <h2>Top matches for your profile</h2>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    {% for card in opportunity_cards %}
+                    <article class="card">
+                        <div class="card-header">
+                            <span class="pill">{{ card.record.opportunity_type }}</span>
+                            <span class="score-pill">{{ card.score }}% match</span>
+                        </div>
+                        <h3>{{ card.record.title }}</h3>
+                        <p class="meta-line">{{ card.record.company }} | {{ card.record.location }}</p>
+                        <p class="source-line">Source: {{ card.record.source_name }}</p>
+                        <p class="card-copy">{{ card.record.description }}</p>
+                        <div class="tag-row">
+                            {% for skill in card.record.required_skills %}
+                            <span class="tag muted-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="card-footer">
+                            <span>Deadline: {{ card.record.deadline }}</span>
+                            <a href="{{ url_for('details', opportunity_id=card.record.id) }}" class="btn btn-secondary">Check AI Score</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </main>
+        </section>
+    </div>
+</body>
+</html>

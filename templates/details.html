@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerSync | Opportunity Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="details-body">
+    <div class="page-shell narrow-shell">
+        <nav class="topbar">
+            <div>
+                <p class="eyebrow">Opportunity Details</p>
+                <h1>{{ internship.title }}</h1>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </nav>
+
+        <section class="details-layout">
+            <article class="card score-card">
+                <p class="eyebrow">AI Readiness</p>
+                <div class="circular-progress" style="--percentage: {{ score }};">
+                    <div class="score-center">
+                        <span>Readiness Score</span>
+                        <strong>{{ score }}%</strong>
+                    </div>
+                </div>
+                <p class="section-copy centered-copy">
+                    You match <strong>{{ matches|length }}</strong> out of
+                    <strong>{{ internship.required_skills|length }}</strong> required skills for this role.
+                </p>
+            </article>
+
+            <article class="card info-card">
+                <p class="eyebrow">Opportunity Fit</p>
+                <h2>{{ internship.company }} | {{ internship.location }}</h2>
+                <p class="source-line">Source: {{ internship.source_name }}</p>
+                <p class="card-copy">{{ internship.description }}</p>
+                <p class="meta-line"><strong>Deadline:</strong> {{ internship.deadline }}</p>
+
+                <div class="detail-block">
+                    <h3>Matched Skills</h3>
+                    <div class="tag-row">
+                        {% for skill in matches %}
+                        <span class="tag success-tag">{{ skill }}</span>
+                        {% endfor %}
+                        {% if not matches %}
+                        <span class="tag muted-tag">No current matches</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="detail-block">
+                    <h3>Skills to Improve</h3>
+                    <div class="tag-row">
+                        {% for skill in missing %}
+                        <span class="tag warning-tag">{{ skill }}</span>
+                        {% endfor %}
+                        {% if not missing %}
+                        <span class="tag success-tag">No major gaps</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="detail-block">
+                    <h3>Required Skills</h3>
+                    <div class="tag-row">
+                        {% for skill in internship.required_skills %}
+                        <span class="tag muted-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="apply-row">
+                        <span class="source-badge">Source: {{ internship.source_name }}</span>
+                        <a href="{{ internship.source_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </div>
+</body>
+</html>

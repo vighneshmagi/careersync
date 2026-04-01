@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerSync | Student Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="hero-card">
+            <p class="eyebrow">Working Prototype</p>
+            <h1>CareerSync</h1>
+            <p class="hero-copy">
+                A clean, projector-friendly student portal that stores real profiles, tracks premium upgrades,
+                and showcases AI readiness with a readable light interface.
+            </p>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <strong>PostgreSQL</strong>
+                    <span>Real stored profiles and transactions</span>
+                </div>
+                <div class="stat-box">
+                    <strong>Flask</strong>
+                    <span>Simple deployment-ready backend</span>
+                </div>
+                <div class="stat-box">
+                    <strong>₹499</strong>
+                    <span>Premium upgrade demo flow</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <p class="eyebrow">Login Profile</p>
+            <h2>Start your personalized dashboard</h2>
+            <p class="section-copy">This form creates or updates a student record in the database.</p>
+
+            <form action="{{ url_for('index') }}" method="POST" class="stack-form">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" type="text" value="Shravani" required>
+
+                <label for="branch">Branch</label>
+                <select id="branch" name="branch">
+                    {% for branch_name, branch_skills in default_skills.items() %}
+                    <option value="{{ branch_name }}" {% if loop.first %}selected{% endif %}>{{ branch_name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="skills">Skills</label>
+                <textarea id="skills" name="skills" rows="4">{{ default_skills["CSE-AIML"] }}</textarea>
+
+                <label for="resume">Resume Upload</label>
+                <input id="resume" type="file">
+
+                <button type="submit" class="btn btn-primary">Open Dashboard</button>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const defaultSkills = {{ default_skills | tojson }};
+        const branchSelect = document.getElementById("branch");
+        const skillsField = document.getElementById("skills");
+
+        branchSelect.addEventListener("change", () => {
+            skillsField.value = defaultSkills[branchSelect.value] || "";
+        });
+    </script>
+</body>
+</html>
